@@ -13,9 +13,9 @@ class Config:
 
 
 def load_config() -> Config:
-    token = os.getenv("BOT_TOKEN")
+    token = os.getenv("BOT_TOKEN", "")
     if not token:
-        raise ValueError("BOT_TOKEN topilmadi! .env faylni tekshiring.")
+        raise ValueError("BOT_TOKEN topilmadi! .env faylga BOT_TOKEN=... yozing.")
     return Config(
         bot_token=token,
         admin_username=os.getenv("ADMIN_USERNAME", "@Sherjanov_011"),

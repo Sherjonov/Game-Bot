@@ -5,27 +5,27 @@ from utils.texts import t
 
 
 def language_keyboard() -> ReplyKeyboardMarkup:
-    """3 ta til tanlash klaviaturasi."""
-    builder = ReplyKeyboardBuilder()
-    builder.button(text="🇺🇿 O'zbek")
-    builder.button(text="🇬🇧 English")
-    builder.button(text="🇷🇺 Русский")
-    builder.adjust(3)
-    return builder.as_markup(resize_keyboard=True)
+    """Til tanlash klaviaturasi."""
+    kb = ReplyKeyboardBuilder()
+    kb.button(text="🇺🇿 O'zbek")
+    kb.button(text="🇬🇧 English")
+    kb.button(text="🇷🇺 Русский")
+    kb.adjust(3)
+    return kb.as_markup(resize_keyboard=True)
 
 
 def main_menu_keyboard(lang: str) -> ReplyKeyboardMarkup:
-    """Asosiy menyu klaviaturasi."""
-    builder = ReplyKeyboardBuilder()
-    builder.button(text=t(lang, "btn_games"))
-    builder.button(text=t(lang, "btn_collection"))
-    builder.adjust(2)
-    return builder.as_markup(resize_keyboard=True)
+    """Asosiy menyu: O'yinlar | O'yinlar to'plami."""
+    kb = ReplyKeyboardBuilder()
+    kb.button(text=t(lang, "btn_games"))
+    kb.button(text=t(lang, "btn_collection"))
+    kb.adjust(2)
+    return kb.as_markup(resize_keyboard=True)
 
 
 def back_keyboard(lang: str) -> ReplyKeyboardMarkup:
-    """Orqaga tugmasi."""
-    builder = ReplyKeyboardBuilder()
-    builder.button(text=t(lang, "btn_back"))
-    builder.adjust(1)
-    return builder.as_markup(resize_keyboard=True, one_time_keyboard=True)
+    """Faqat Orqaga tugmasi."""
+    kb = ReplyKeyboardBuilder()
+    kb.button(text=t(lang, "btn_back"))
+    kb.adjust(1)
+    return kb.as_markup(resize_keyboard=True)

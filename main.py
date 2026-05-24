@@ -15,8 +15,9 @@ from middlewares.language import LanguageMiddleware
 async def main() -> None:
     logging.basicConfig(
         level=logging.INFO,
-        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+        format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
     )
+    log = logging.getLogger(__name__)
 
     config = load_config()
 
@@ -24,20 +25,23 @@ async def main() -> None:
         token=config.bot_token,
         default=DefaultBotProperties(parse_mode=ParseMode.HTML),
     )
+    dp = Dispatcher(storage=MemoryStorage())
 
-    storage = MemoryStorage()
-    dp = Dispatcher(storage=storage)
-
-    # Middlewares
+    # ── Middleware ──
     dp.message.middleware(LanguageMiddleware())
     dp.callback_query.middleware(LanguageMiddleware())
 
-    # Routers
+    # ── Routerlar (tartib muhim!) ──
     dp.include_router(start_router)
     dp.include_router(games_router)
 
-    logging.info("🚀 Bot ishga tushdi!")
-    await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
+    log.info("✅ Bot ishga tushdi | Admin: %s", config.admin_username)
+
+    try:
+        await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
+    finally:
+        await bot.session.close()
+        log.info("Bot to'xtatildi.")
 
 
 if __name__ == "__main__":

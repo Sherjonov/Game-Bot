@@ -1,17 +1,19 @@
 from typing import Any, Awaitable, Callable
 
 from aiogram import BaseMiddleware
-from aiogram.types import Message, CallbackQuery, TelegramObject
+from aiogram.types import TelegramObject, Message, CallbackQuery
 
 from services.user_service import get_language
 
 
 class LanguageMiddleware(BaseMiddleware):
+    """Har bir handlerga 'lang' parametrini uzatadi."""
+
     async def __call__(
         self,
-        handler: Callable[[TelegramObject, dict[str, Any]], Awaitable[Any]],
+        handler: Callable[[TelegramObject, dict], Awaitable[Any]],
         event: TelegramObject,
-        data: dict[str, Any],
+        data: dict,
     ) -> Any:
         user = None
         if isinstance(event, Message):

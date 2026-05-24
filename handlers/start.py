@@ -10,6 +10,7 @@ from utils.texts import t, TEXTS
 
 router = Router()
 
+# Til tugmalari → til kodi
 LANG_MAP = {
     "🇺🇿 O'zbek":  "uz",
     "🇬🇧 English": "en",
@@ -17,9 +18,9 @@ LANG_MAP = {
 }
 
 
-# ── /start ────────────────────────────────────────────────────────────────────
 @router.message(CommandStart())
 async def cmd_start(message: Message, state: FSMContext) -> None:
+    """/start bosilganda 3 ta til tugmasi ko'rsatiladi."""
     await state.set_state(UserStates.select_language)
     await message.answer(
         text=TEXTS["uz"]["welcome"],
@@ -27,9 +28,9 @@ async def cmd_start(message: Message, state: FSMContext) -> None:
     )
 
 
-# ── Til tanlash ───────────────────────────────────────────────────────────────
 @router.message(F.text.in_(LANG_MAP.keys()))
 async def select_language(message: Message, state: FSMContext) -> None:
+    """Foydalanuvchi tilni tanladi."""
     lang = LANG_MAP[message.text]
     set_language(message.from_user.id, lang)
     await state.set_state(UserStates.main_menu)
